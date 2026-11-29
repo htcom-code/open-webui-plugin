@@ -1,0 +1,10 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/htcom-code/open-webui-plugin/security/advisories/new
+    about: Report privately. Please do not open a public issue.
+  - name: Questions and ideas
+    url: https://github.com/htcom-code/open-webui-plugin/discussions
+    about: >-
+      Ask here if you are unsure whether something is a bug in a plugin or a change in
+      Open WebUI.

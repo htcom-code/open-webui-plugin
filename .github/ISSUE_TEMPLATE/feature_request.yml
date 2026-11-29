@@ -1,0 +1,54 @@
+name: Feature request
+description: A change to a plugin, or a new plugin.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plugins here install by pasting one file into a stock Open WebUI server, so the
+        first question for any request is whether it can be done that way.
+
+        **Already declined**, with the reasoning in
+        [ROADMAP.md](https://github.com/htcom-code/open-webui-plugin/blob/main/ROADMAP.md):
+
+        | 🚫 | Because |
+        |---|---|
+        | Changes to Open WebUI itself | Not a plugin — propose it upstream |
+        | A shared library plugins import | A pasted file has nowhere to import from |
+        | A PyPI package | Open WebUI does not install Functions from packages |
+        | Every older Open WebUI version | Only versions actually run on are claimed |
+        | Sending data to third parties by default | Breaks the "this code, on your server" trust model |
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: >-
+        The task, not the feature. "I want to keep one answer as a file" survives review
+        better than "add an export option", because the option is often not the answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: builtin
+    attributes:
+      label: What Open WebUI offers today
+      description: >-
+        The closest built-in feature and why it falls short. A request that the
+        built-in feature already covers is usually closed with a pointer to it.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Which kind of plugin
+      options:
+        - "Action — a button under a response"
+        - "Filter — change messages on the way in or out"
+        - "Pipe — a custom model"
+        - "Tool — something the model can call"
+        - "A change to an existing plugin"
+        - "Not sure"
+    validations:
+      required: true

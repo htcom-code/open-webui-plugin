@@ -1,0 +1,60 @@
+# The one local gate (CONTRIBUTING.md) is `scripts/check.sh`; CI runs that same script,
+# so the two cannot drift apart.
+#
+# `ci-complete` is the single job to mark as the required status check. Marking jobs
+# individually works until one becomes conditional, at which point a skipped job leaves
+# a required check waiting forever.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # Deliberately no paths filter on pull_request. A filtered PR trigger skips the whole
+  # workflow on a docs-only change, which leaves the required check stuck on
+  # "Expected — waiting for status" and blocks the merge.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Python versions Open WebUI supports (its pyproject: >=3.11, <3.13).
+        # A plugin runs inside that interpreter, not one of its own.
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: scripts/check.sh
+
+  # The one required status check. `always()` so it reports even when an upstream job
+  # fails, and the results are then examined explicitly, because `always()` alone would
+  # let a failed upstream through. `skipped` counts as passing.
+  ci-complete:
+    if: always()
+    needs: [check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: gate on upstream results
+        run: |
+          echo "check=${{ needs.check.result }}"
+          result="${{ needs.check.result }}"
+          if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
+            echo "a required job did not pass"
+            exit 1
+          fi
+          echo "all required jobs passed or were skipped"

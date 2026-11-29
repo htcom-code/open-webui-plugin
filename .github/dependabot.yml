@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Plugins themselves have no dependencies — they are single files pasted into Open
+  # WebUI. What moves is the tooling CI uses, so the two ecosystems below are all there
+  # is. Each is grouped into one PR: one PR per package would saturate the open-PR
+  # limit and leave the rest of the queue unopened.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-tools:
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns:
+          - "*"

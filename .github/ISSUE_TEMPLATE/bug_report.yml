@@ -1,0 +1,61 @@
+name: Bug report
+description: A plugin does something it should not, or does not do what its README says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not report a security issue here — see
+        [SECURITY.md](https://github.com/htcom-code/open-webui-plugin/blob/main/SECURITY.md).
+
+        The most useful report here is **a plugin that broke after an Open WebUI
+        upgrade**. Plugin interfaces change between Open WebUI releases, and the version
+        numbers below are what tell the two apart.
+
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin and version
+      description: The `version` line at the top of the plugin file.
+      placeholder: save-as-markdown 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: openwebui
+    attributes:
+      label: Open WebUI version
+      description: Settings → About.
+      placeholder: v0.13.5
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: >-
+        The steps, and anything unusual about the chat — a temporary chat, a very long
+        response, a model that returns reasoning or tool calls, a title with unusual
+        characters.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log and browser console
+      description: >-
+        The server log line around the failure, and the browser console if the plugin
+        runs anything in the page. Remove anything private first.
+      render: text
+    validations:
+      required: false
