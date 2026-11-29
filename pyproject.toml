@@ -11,3 +11,8 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.ruff.lint.per-file-ignores]
+# The plugin header is a docstring Open WebUI parses line by line, and `icon_url` is a
+# data URI that cannot be wrapped. The formatter still wraps code to the line length.
+"plugins/**/*.py" = ["E501"]

@@ -3,10 +3,14 @@
 This collection grows one plugin at a time, each one answering something that came up
 while actually using Open WebUI. There is no list of plugins to reach.
 
-## Planned
+## Shipped
 
 - **Save as Markdown** (Action) — download one response as a `.md` file named after the
   chat. The built-in download only covers the whole chat, as text, PDF or JSON.
+
+## Planned
+
+Nothing queued. New plugins start as an issue describing something Open WebUI could not do.
 
 ## 🚫 Not planned, and why
 

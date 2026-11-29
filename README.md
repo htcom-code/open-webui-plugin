@@ -14,7 +14,7 @@ what it does, which Open WebUI version it was tested against, and where to insta
 
 | Plugin | What it does | Type |
 |---|---|---|
-| — | The first plugin is on its way. | — |
+| [Save as Markdown](plugins/save-as-markdown/) | A button under a response that downloads that response as a `.md` file named after the chat and the date | Action |
 
 ## Installing a plugin
 
