@@ -1,3 +1,7 @@
-# Tooling for scripts/check.sh only. Plugins themselves have no dependencies.
+# Tooling for scripts/check.sh only. Plugins themselves have no dependencies of their own.
 pytest==9.2.0
 ruff==0.17.6
+# Plugins import pydantic from the Open WebUI server they run in; this pin matches the
+# one Open WebUI v0.13.5 ships, so tests see the same library. Moved by hand when the
+# tested Open WebUI version moves (Dependabot ignores it).
+pydantic==2.13.4
